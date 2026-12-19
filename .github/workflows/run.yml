@@ -1,0 +1,44 @@
+name: Run Autonomous Agent
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  agent:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          lfs: false
+
+      - name: Reassemble chunked input files
+        run: |
+          mkdir -p input && if ls input/chunks/*.part* 1>/dev/null 2>&1; then cat input/chunks/*.part* > input/archive.zip && rm -rf input/chunks; fi
+
+      - name: Install base agent dependencies
+        run: python3 -m pip install --break-system-packages -q requests duckduckgo-search
+
+      - name: Run autonomous runner_agent.py
+        continue-on-error: false
+        env:
+          AI_API_KEY: ${{ secrets.AI_API_KEY }}
+          PYTHONUNBUFFERED: "1"
+        run: python3 runner_agent.py
+
+      - name: Upload output deliverables
+        if: always()
+        uses: softprops/action-gh-release@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tag_name: output
+          name: Tayyor natija
+          fail_on_unmatched_files: false
+          files: output/*
