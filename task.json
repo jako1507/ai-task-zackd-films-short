@@ -1,0 +1,20 @@
+{
+  "task_name": "ai-task-zackd-films-short",
+  "summary_uz": "Zack D. Films tarzida 20-30 soniyalik 3D izloshtirish MP4 videoni ishlab chiqish",
+  "user_goal": "Build a complete Zack D Films style 3D explainer short from input/zack-d-films-style.zip. No user voiceover was uploaded, so use the kit free built-in edge-tts voice en-US-AndrewNeural rate +8% gap 0.18. Choose one original body everyday science idea in Zack D style for example Why Hiccups Happen. Write a 75-110 word script for a 20-30 second video. Create story.json with exact words and one camera move per line macroPush pullBack pushIn flip reveal etc. Set a fresh character look Man A or B with custom shirt and hair color. Run npm run voice to create timeline.json and sound/mix.wav at -14 LUFS. Write film.js using only bundled models and three.js primitives. Run stills sheet pencheck bench gates. Render final 1080x1920 30 fps H.264 MP4 with npm run cloud software graphics upscaled or npm run final into output/output.mp4. Verify with ffprobe and npm run check frame count 9:16 30 fps sound present -14 LUFS +/-1 no flash frames pencheck pass. Deliver single clean file output/output.mp4 with -14 LUFS and +faststart.",
+  "agreed_plan": "1) Unzip input/zack-d-films-style.zip into work/ and copy kit/ to a project folder. 2) Check/install Node 20+, ffmpeg, Python 3.9+, Chrome; run npm install with PUPPETEER_SKIP_DOWNLOAD=1 on Linux workspace and npm run setup. 3) Agent independently picks an original Zack D style topic and writes a 75-110 word script for 20-30 seconds. 4) Generate voiceover locally with edge-tts en-US-AndrewNeural via npm run voice; split into lines and write timeline.json. 5) Write story.json and film.js using only bundled cast/props/anatomy and three.js primitives; assign Man A or B a custom shirt and hair color. 6) Use all 4 CPU cores in parallel for bench/stills prep; keep intermediate files in work/. 7) Run npm run stills, sheet, pencheck, bench; report the time estimate. 8) Render with npm run cloud 720x1280 upscaled to 1080x1920 or npm run final into output/output.mp4. 9) Verify with ffprobe 1080x1920 30/1 H.264 yuv420p AAC -14 LUFS +/-1 duration matches voice +faststart and npm run check ALL GATES PASS. 10) Call finish() with output/output.mp4 as the single deliverable.",
+  "ai_provider": "openai",
+  "ai_base_url": "https://openrouter.ai/api/v1",
+  "model_name": "nvidia/nemotron-3.5-super-vl:free",
+  "max_iterations": 10,
+  "expected_inputs": [
+    "zack-d-films-style.zip"
+  ],
+  "chunked_files": [
+    {
+      "name": "zack-d-films-style.zip",
+      "chunkPrefix": "input/chunks/zack-d-films-style.zip.part",
+      "totalChunks": 7
+    }
+  ]
+}
